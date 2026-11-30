@@ -449,6 +449,7 @@ a { color: inherit; }
   body { font-size: 16px; }
   .topbar__nav a { font-size: 14px; }
   .topbar { gap: 14px; }
+  .topbar__nav { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); padding-right: 24px; }
   .hero__row--top { font-size: 13px; }
   .hero__coords { display: none; }
   .hero__row--bottom { grid-template-columns: 1fr 1fr; }
