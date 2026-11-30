@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Villa · Masia del Rey</title>
+  <meta name="description" content="El plan del grupo en la Masia del Rey: fotos, planos, habitaciones y todo lo que hay que saber.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="La Villa · Masia del Rey">
+  <meta property="og:description" content="Piscina infinita, pádel, fútbol 7 y 250.000 m² sin vecinos. Toda la info del plan.">
+  <meta property="og:image" content="https://a0.muscache.com/im/pictures/hosting/Hosting-1436251215643560052/original/8b4ecf12-c2ee-4fe1-85fd-aca67e856ef6.jpeg?im_w=1200">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://a0.muscache.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Unbounded:wght@400;600;800;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- PUERTA: hace falta un clic para que el navegador deje sonar la música -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate__inner">
+      <span class="gate__emblem" data-tribal="emblem"></span>
+      <p class="gate__title" id="gate-title"><span>La Villa</span><em>Masia del Rey</em></p>
+      <div class="gate__actions">
+        <button class="btn btn--solid" id="enter-sound">Entrar con música</button>
+        <button class="btn btn--ghost" id="enter-quiet">Entrar sin música</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <a class="topbar__logo" href="#top" aria-label="La Villa, inicio">LV</a>
+    <nav class="topbar__nav" aria-label="Secciones">
+      <a href="#cartel">Cartel</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#plano">Planos</a>
+      <a href="#habitaciones">Habitaciones</a>
+      <a href="#estado">Estado</a>
+      <a href="#mapa">Cómo llegar</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO / CABECERA DE FESTIVAL ============ -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-1436251215643560052/original/8b4ecf12-c2ee-4fe1-85fd-aca67e856ef6.jpeg?im_w=1440" alt="" fetchpriority="high">
+      </div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="hero__row hero__row--top">
+        <span>Les Coves de Vinromà, Castelló</span>
+        <span class="hero__coords">40.390° N&nbsp;&nbsp;0.135° E</span>
+      </div>
+
+      <h1 class="title">
+        <span class="title__emblem" data-tribal="emblem" aria-hidden="true"></span>
+        <span class="title__main" data-text="La Villa">La Villa</span>
+        <span class="title__subwrap">
+          <span class="title__wing title__wing--l" data-tribal="wing" aria-hidden="true"></span>
+          <span class="title__sub">Masia del Rey</span>
+          <span class="title__wing title__wing--r" data-tribal="wing" aria-hidden="true"></span>
+        </span>
+      </h1>
+
+      <div class="hero__row hero__row--bottom">
+        <div class="hero__cell">
+          <span class="hero__k">Cuándo</span>
+          <span class="hero__v" id="hero-when">Fechas por anunciar</span>
+        </div>
+        <div class="hero__cell">
+          <span class="hero__k">Quiénes</span>
+          <span class="hero__v">De 30 a 38 personas</span>
+        </div>
+        <div class="hero__cell">
+          <span class="hero__k">Dónde</span>
+          <span class="hero__v">Villa entera, 6 habitaciones</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="ticker"></div>
+    </div>
+
+    <!-- ============ CARTEL ============ -->
+    <section class="section cartel" id="cartel">
+      <div class="section__head">
+        <h2 class="section__title">El cartel</h2>
+        <p class="section__lede">Lo que trae la casa, ordenado como un line-up.</p>
+      </div>
+      <div class="lineup" id="lineup"></div>
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <!-- ============ FOTOS ============ -->
+    <section class="section" id="fotos">
+      <div class="section__head">
+        <h2 class="section__title">Fotos</h2>
+        <p class="section__lede">Las 28 del anuncio, de mejor a peor. Toca cualquiera para verla en grande.</p>
+      </div>
+      <div class="chips" id="gallery-filters" role="toolbar" aria-label="Filtrar fotos"></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ============ PLANOS ============ -->
+    <section class="section" id="plano">
+      <div class="section__head">
+        <h2 class="section__title">Planos</h2>
+        <p class="section__lede">Estimados a partir de las fotos y la vista de satélite: sirven para orientarse, no son el plano oficial.</p>
+      </div>
+      <div class="plan">
+        <div class="plan__main">
+          <div class="tabs" role="tablist" aria-label="Plantas">
+            <button role="tab" class="tab" data-floor="baja" aria-selected="true">Planta baja</button>
+            <button role="tab" class="tab" data-floor="alta" aria-selected="false">Planta alta</button>
+            <button role="tab" class="tab" data-floor="ext" aria-selected="false">Exterior</button>
+          </div>
+          <div class="plan__canvas" id="plan-canvas" role="tabpanel"></div>
+        </div>
+        <aside class="plan__info" id="plan-info" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ============ HABITACIONES ============ -->
+    <section class="section" id="habitaciones">
+      <div class="section__head">
+        <h2 class="section__title">Quién duerme dónde</h2>
+        <p class="section__lede" id="cap-text"></p>
+      </div>
+      <div class="capacity" id="capacity" aria-hidden="true"></div>
+      <div class="finder">
+        <label for="finder-input">¿Dónde duermo?</label>
+        <input id="finder-input" type="search" placeholder="Escribe tu nombre" autocomplete="off">
+        <p class="finder__out" id="finder-out" aria-live="polite"></p>
+      </div>
+      <div class="rooms" id="rooms"></div>
+    </section>
+
+    <!-- ============ ESTADO ============ -->
+    <section class="section" id="estado">
+      <div class="section__head">
+        <h2 class="section__title">Estado del plan</h2>
+        <p class="section__lede">Qué está cerrado y qué falta por decidir.</p>
+      </div>
+      <ol class="status" id="status"></ol>
+    </section>
+
+    <!-- ============ MAPA ============ -->
+    <section class="section" id="mapa">
+      <div class="section__head">
+        <h2 class="section__title">Cómo llegar</h2>
+        <p class="section__lede">En lo alto de un monte entre Les Coves de Vinromà y La Salzadella. El último tramo es camino de tierra.</p>
+      </div>
+      <div class="map">
+        <iframe title="Mapa de satélite de la Masia del Rey" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=40.3900416,0.1349716&t=k&z=16&output=embed"></iframe>
+        <div class="map__actions">
+          <a class="btn btn--solid" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=40.3900416,0.1349716">Abrir la ruta en Google Maps</a>
+          <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://www.airbnb.es/rooms/1436251215643560052">Ver el anuncio en Airbnb</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__thorn" data-tribal="thorn" aria-hidden="true"></span>
+    <p>Web del grupo para el plan en la Masia del Rey. Fotos e información del anuncio de Airbnb; los planos son una estimación.</p>
+  </footer>
+
+  <!-- ============ REPRODUCTOR MDR-808 ============ -->
+  <aside class="mdr" id="mdr" data-view="mini" aria-label="Reproductor de música"></aside>
+
+  <!-- ============ VISOR DE FOTOS ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
+    <button class="lightbox__close" data-lb="close" aria-label="Cerrar">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" data-lb="prev" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox__fig">
+      <img id="lb-img" alt="">
+      <figcaption><span id="lb-cap"></span><span id="lb-count"></span></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" data-lb="next" aria-label="Foto siguiente">›</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/tribal.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
