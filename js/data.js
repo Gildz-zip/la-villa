@@ -83,7 +83,7 @@ window.VILLA = {
     { id: "d6", nombre: "Dormitorio 6", planta: "alta", foto: "3d11d9a4-7ae6-4328-a940-d79767d20a60", people: [] },
   ],
   // Plazas extra si sois más de 36 (colchones, sofás del gran salón…)
-  extras: { plazas: 2, donde: "Sofá XXL del gran salón", people: [] },
+  extras: { plazas: 2, donde: "sofá XXL del gran salón", people: [] },
 
   // Estado del plan. estado: "ok" | "pendiente" | "en-curso"
   estado: [

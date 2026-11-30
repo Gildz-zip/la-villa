@@ -161,8 +161,8 @@
         if (it.kind === "pitch") s += `<line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" class="pl-field"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="22" class="pl-field"/><rect x="${x}" y="${y + h / 2 - 30}" width="30" height="60" class="pl-field"/><rect x="${x + w - 30}" y="${y + h / 2 - 30}" width="30" height="60" class="pl-field"/>`;
         if (it.kind === "court") s += `<line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" class="pl-field pl-field--net"/><line x1="${x + w / 2}" y1="${y + 30}" x2="${x + w / 2}" y2="${y + h - 30}" class="pl-field"/>`;
         cx = x + w / 2; cy = y + h / 2 + 5;
-        if (it.kind === "court") { cy = y - 10; }
-        if (it.kind === "pitch") { cy = y + h + 22; fs = 15; }
+        if (it.kind === "court") { cy = y - 26; }
+        if (it.kind === "pitch") { cy = y + 26; fs = 15; }
         if (it.kind === "porch") { fs = 10; }
         if (it.kind === "bbq") { cy = y + h + 16; fs = 11; }
       } else if (it.shape === "path") {

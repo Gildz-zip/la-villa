@@ -132,7 +132,7 @@
   const assigned = H.reduce((n, h) => n + h.people.length, 0) + V.extras.people.length;
   $("#cap-text").textContent =
     `${camas} camas en ${H.length} habitaciones para un grupo de ${V.grupo.min} a ${V.grupo.max}. ` +
-    (V.grupo.max > camas ? `Si al final sois ${V.grupo.max}, ${V.grupo.max - camas} duermen en el ${V.extras.donde.toLowerCase()}.` : "");
+    (V.grupo.max > camas ? `Si al final sois ${V.grupo.max}, ${V.grupo.max - camas} duermen en el ${V.extras.donde}.` : "");
 
   // medidor: 36 camas + extras, con marcas en min y max
   const cells = [];
@@ -187,7 +187,7 @@
     const extra = V.extras.people.some((n) => norm(n).includes(q));
     if (!hits.length && !extra) { out.textContent = "No sale ese nombre. Prueba solo con el nombre, sin apellido."; return; }
     hits.forEach((h) => document.getElementById("room-" + h.id).classList.add("is-hit"));
-    out.innerHTML = hits.map((h) => `<a href="#room-${h.id}">${esc(h.nombre)}</a> (planta ${h.planta})`).join(", ") + (extra ? `${hits.length ? ", " : ""}${esc(V.extras.donde)}` : "");
+    out.innerHTML = hits.map((h) => `<a href="#room-${h.id}">${esc(h.nombre)}</a> (planta ${h.planta})`).join(", ") + (extra ? `${hits.length ? ", " : ""}${esc(V.extras.donde[0].toUpperCase() + V.extras.donde.slice(1))}` : "");
   });
 
   /* ---------------- estado ---------------- */
