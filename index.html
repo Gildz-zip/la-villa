@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://a0.muscache.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Unbounded:wght@400;600;800;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 
@@ -61,16 +61,17 @@
         <img class="title__logo" src="assets/logo.webp" alt="La Villa, Masia del Rey" width="1695" height="774" fetchpriority="high">
       </h1>
 
-      <div class="hero__row hero__row--bottom">
-        <div class="hero__cell">
-          <span class="hero__v" id="hero-when">Fechas por anunciar</span>
+      <div class="hero__info">
+        <span class="hero__rule" aria-hidden="true"></span>
+        <div class="hero__infobody">
+          <span class="hero__date" id="hero-when">Fechas por anunciar</span>
+          <ul class="hero__facts">
+            <li>30+ personas</li>
+            <li>Masia del Rey</li>
+            <li>6 habitaciones</li>
+          </ul>
         </div>
-        <div class="hero__cell">
-          <span class="hero__v">30+ personas</span>
-        </div>
-        <div class="hero__cell">
-          <span class="hero__v">Masia del Rey, 6 habitaciones</span>
-        </div>
+        <span class="hero__rule hero__rule--r" aria-hidden="true"></span>
       </div>
     </section>
 
@@ -82,7 +83,7 @@
     <section class="section" id="recinto">
       <div class="section__head">
         <h2 class="section__title">El recinto</h2>
-        <p class="section__lede">La Masia del Rey dibujada. Toca cada zona para ver su foto.</p>
+        <p class="section__lede">La Masia del Rey dibujada. Toca una zona para iluminarla.</p>
       </div>
       <div class="recinto" id="recinto-canvas"></div>
       <ul class="recinto__legend" id="recinto-legend" aria-label="Zonas del recinto"></ul>
@@ -184,11 +185,11 @@
     <button class="lightbox__nav lightbox__nav--next" data-lb="next" aria-label="Foto siguiente">›</button>
   </div>
 
-  <script src="js/data.js?v=13"></script>
-  <script src="js/engine.js?v=13"></script>
-  <script src="js/player.js?v=13"></script>
-  <script src="js/plan.js?v=13"></script>
-  <script src="js/illus.js?v=13"></script>
-  <script src="js/app.js?v=13"></script>
+  <script src="js/data.js?v=15"></script>
+  <script src="js/engine.js?v=15"></script>
+  <script src="js/player.js?v=15"></script>
+  <script src="js/plan.js?v=15"></script>
+  <script src="js/illus.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
 </body>
 </html>

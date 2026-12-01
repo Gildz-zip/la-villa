@@ -241,7 +241,7 @@
       const [ax, ay] = P(...l.a), lx = ax + l.d[0], ly = ay + l.d[1];
       const w = l.t.length * 8.4 + 22;
       const bx = l.d[0] < -10 ? lx - w : l.d[0] > 10 ? lx : lx - w / 2;
-      s += `<g class="il-lbl" data-k="${l.target || l.k}" data-photo="${l.photo || ""}" tabindex="0" role="button" aria-label="${l.t}">
+      s += `<g class="il-lbl" data-k="${l.target || l.k}" tabindex="0" role="button" aria-label="${l.t}">
         <polyline points="${f(ax)},${f(ay)} ${f(lx)},${f(ly)}" class="il-lead"/><circle cx="${f(ax)}" cy="${f(ay)}" r="3" class="il-pin"/>
         <rect x="${f(bx)}" y="${f(ly - 13)}" width="${f(w)}" height="26" class="il-tag"/>
         <text x="${f(bx + w / 2)}" y="${f(ly + 5)}" text-anchor="middle" class="il-txt">${l.t.toUpperCase()}</text></g>`;
@@ -250,27 +250,29 @@
     root.innerHTML = s;
 
     // leyenda (se usa en móvil)
-    legend.innerHTML = LABELS.map((l) => `<li><button data-k="${l.target || l.k}" data-photo="${l.photo || ""}">${l.t}</button></li>`).join("");
+    legend.innerHTML = LABELS.map((l) => `<li><button data-k="${l.target || l.k}" aria-pressed="false">${l.t}</button></li>`).join("");
   }
 
   const mq = matchMedia("(max-width: 640px)");
   build();
-  mq.addEventListener ? mq.addEventListener("change", build) : mq.addListener(build);
+  const rebuild = () => { build(); hot(sel); };
+  mq.addEventListener ? mq.addEventListener("change", rebuild) : mq.addListener(rebuild);
 
-  /* ---------- interacción: resaltar y abrir foto ---------- */
-  const hot = (k) => root.querySelectorAll(".il-part, .il-lbl").forEach((el) => el.classList.toggle("is-hot", !!k && el.dataset.k === k));
-  const onEnter = (e) => { const t = e.target.closest("[data-k]"); hot(t ? t.dataset.k : null); };
+  /* ---------- interacción: solo ilumina la zona (pasar por encima o tocar para fijarla) ---------- */
+  let sel = null;
+  const hot = (k) => {
+    root.querySelectorAll(".il-part, .il-lbl").forEach((el) => el.classList.toggle("is-hot", !!k && el.dataset.k === k));
+    legend.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === sel));
+  };
+  const onEnter = (e) => { const t = e.target.closest("[data-k]"); hot(t ? t.dataset.k : sel); };
   [root, legend].forEach((el) => {
     el.addEventListener("mouseover", onEnter);
     el.addEventListener("focusin", onEnter);
-    el.addEventListener("mouseleave", () => hot(null));
+    el.addEventListener("mouseleave", () => hot(sel));
     el.addEventListener("click", (e) => {
       const t = e.target.closest("[data-k]");
-      if (!t) return;
-      hot(t.dataset.k);
-      const lbl = t.dataset.photo !== undefined ? t : root.querySelector(`.il-lbl[data-k="${t.dataset.k}"]`);
-      const ph = lbl && lbl.dataset.photo;
-      if (ph && window.Lightbox) window.Lightbox.openById(ph);
+      sel = t && t.dataset.k !== sel ? t.dataset.k : null;
+      hot(sel);
     });
   });
   root.addEventListener("keydown", (e) => {
