@@ -195,6 +195,9 @@ body.intro-on { overflow: hidden; }
 .pl-furn { fill: rgba(214, 201, 181, .08); stroke: var(--piedra-2); stroke-width: 1.5; }
 .pl-furn-l { stroke: var(--piedra-2); stroke-width: 1.5; }
 .pl-window { stroke: var(--rojo); stroke-width: 4; stroke-dasharray: 22 6; }
+.pl-dot { fill: var(--piedra-2); }
+.pl-counter { fill: none; stroke: var(--piedra-2); stroke-width: 14; opacity: .35; }
+.k-stable .pl-shape { fill: rgba(214, 201, 181, .08); stroke-dasharray: 6 4; }
 .pl-lbl { fill: var(--piedra); font-family: var(--text); font-stretch: 75%; font-weight: 700; letter-spacing: .06em; pointer-events: none; }
 .pl-sub, .pl-mini { fill: var(--piedra-2); font-family: var(--text); font-size: 11px; font-weight: 500; pointer-events: none; }
 .pl-mini { font-size: 9px; letter-spacing: .08em; }
@@ -244,6 +247,10 @@ body.intro-on { overflow: hidden; }
 .pi__ph:only-child { grid-column: span 2; aspect-ratio: 4 / 3; }
 .pi__ph img { width: 100%; height: 100%; object-fit: cover; }
 .pi__nophoto { color: var(--piedra-2); font-size: 14px; margin: 0; }
+.pi__rooms { list-style: none; margin: 0 0 16px; padding: 0; display: grid; }
+.pi__rooms li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--linea); font-weight: 600; }
+.pi__rooms a { color: var(--rojo); }
+.pi__rooms span { color: var(--piedra-2); font-variant-numeric: tabular-nums; }
 .pi__people { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .pi__people li { padding: 6px 10px; background: var(--piedra); color: #000; font-weight: 600; font-size: 14px; }
 .pi__people li.free { background: transparent; color: var(--piedra-2); border: 1.5px dashed var(--piedra-2); }
@@ -451,6 +458,8 @@ body.intro-on { overflow: hidden; }
   .ph--hero { grid-column: span 2; grid-row: span 2; }
   .st { grid-template-columns: 1fr; gap: 6px; }
   .map iframe { aspect-ratio: 4 / 5; }
+  .plan__canvas { overflow-x: auto; }
+  .pl-svg { min-width: 620px; }
   .mdr { left: 10px; right: 10px; bottom: 10px; }
   .mdr__pill { flex: 1; }
   .mdr__pilltxt span { max-width: none; }
