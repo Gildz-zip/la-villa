@@ -19,10 +19,10 @@
         { id: "escalera", name: "Escalera", r: ESCALERA, kind: "stair", txt: "Sube a la planta de arriba, donde está la otra zona de habitaciones." },
         { id: "habbaja", name: "Zona de\nhabitaciones", pts: ZONA, lbl: [330, 318], zone: "baja", sub: "3 habitaciones con baño" },
         { id: "salon1", name: "Salón 1", r: [511, 131, 143, 107], glyph: "sofa", photos: ["c6ba5e07-7a5b-4c74-ae6a-1a606591ed9b", "3c004db2-65e2-436c-81da-9d8926d11e0f"], txt: "Uno de los dos salones, con muros de piedra y vigas de madera." },
-        { id: "billar", name: "Billar", r: [654, 131, 85, 107], glyph: "pool", photos: ["f3068246-88a1-45e3-8895-b40905c30e8e"], txt: "Mesa de billar y mesa grande con sillas de mimbre." },
-        { id: "salon2", name: "Salón 2", r: [511, 238, 228, 73], photos: ["5d95cdf4-c2e1-4e22-8e31-d3cb7043d27c", "f3a39791-4363-4884-9938-f1c23bb8f1ae"], txt: "El otro salón, con futbolín y un sofá XXL." },
-        { id: "pasillo", name: "Pasillo", r: [511, 311, 228, 88], kind: "hall", txt: "Pasillo que da a la terraza." },
-        { id: "terraza", name: "Terraza", r: [273, 399, 466, 187], kind: "tiles", photos: ["a362e40b-6c78-47e0-9487-24d499d6f222", "062e0d9d-9444-4e17-a995-1274d025ae84", "1f3cadad-df70-484b-9f85-8d686ace0e05"], txt: "Terraza grande delante de la casa, con mesas, sillones y vistas." },
+        { id: "salon2", name: "Salón 2", pts: [[511, 238], [654, 238], [654, 131], [739, 131], [739, 346], [511, 346]], lbl: [625, 296], photos: ["5d95cdf4-c2e1-4e22-8e31-d3cb7043d27c", "f3a39791-4363-4884-9938-f1c23bb8f1ae"], txt: "El otro salón, abierto a la zona del billar, con futbolín y un sofá XXL." },
+        { id: "billar", name: "Billar", r: [654, 131, 85, 107], kind: "open", glyph: "pool", photos: ["f3068246-88a1-45e3-8895-b40905c30e8e"], txt: "Mesa de billar y mesa grande con sillas de mimbre." },
+        { id: "porche", name: "Porche", r: [511, 346, 228, 53], kind: "porch", photos: ["062e0d9d-9444-4e17-a995-1274d025ae84", "1f3cadad-df70-484b-9f85-8d686ace0e05"], txt: "Porche cubierto, con mesas, que da a la terraza." },
+        { id: "terraza", name: "Terraza", r: [273, 399, 466, 187], kind: "tiles", photos: ["a362e40b-6c78-47e0-9487-24d499d6f222"], txt: "Terraza grande delante de la casa, con mesas, sillones y vistas." },
       ],
     },
     alta: {
@@ -49,7 +49,7 @@
       { id: "terrazaext", name: "Terraza", r: [230, 440, 212, 85], kind: "tiles", photos: ["a362e40b-6c78-47e0-9487-24d499d6f222", "062e0d9d-9444-4e17-a995-1274d025ae84"], txt: "Terraza grande delante de la casa, con mesas, sillones y vistas." },
       { id: "chill", name: "Zona chill", d: "M468 310 C500 292 545 312 575 340 C610 362 660 372 652 398 C645 418 590 414 548 404 C512 398 470 392 462 362 C457 340 455 320 468 310 Z", lbl: [540, 382], kind: "grass", photos: ["ee509ccf-831b-4cbe-8168-60d571d706e8", "3afdc79a-9c50-4e06-b0ce-7cd5b9fcf947", "a22f75dc-3f30-47af-97c2-de63d96c2b4e"], txt: "Césped con tumbonas, puffs y sombra, al lado de la piscina." },
       { id: "barbacoa", name: "Barbacoa", r: [557, 310, 80, 42], kind: "bbq", txt: "Zona de barbacoa, junto a la zona chill." },
-      { id: "piscina", name: "Piscina", d: "M502 428 C540 420 590 436 600 468 C610 508 596 548 556 554 C524 558 522 524 508 504 C494 484 482 440 502 428 Z", lbl: [550, 495], kind: "water", photos: ["825b58d4-b2c1-42f7-98b3-56d6824e99ca", "8b4ecf12-c2ee-4fe1-85fd-aca67e856ef6", "6f2ae339-2119-455f-8428-781c8f1fc768"], txt: "Piscina infinita con rocas y una zona de playa para entrar andando." },
+      { id: "piscina", name: "Piscina\ncon cascada", d: "M502 428 C540 420 590 436 600 468 C610 508 596 548 556 554 C524 558 522 524 508 504 C494 484 482 440 502 428 Z", lbl: [550, 495], kind: "water", photos: ["825b58d4-b2c1-42f7-98b3-56d6824e99ca", "8b4ecf12-c2ee-4fe1-85fd-aca67e856ef6", "6f2ae339-2119-455f-8428-781c8f1fc768"], txt: "Piscina con cascada entre rocas y una zona de playa para entrar andando." },
       { id: "vistas", name: "Vistas", arrow: [[650, 520], [720, 575]], lbl: [628, 585], kind: "view", photos: ["6932db69-2c1c-47aa-a0c3-69e508f93574", "82cc8815-ba66-40a3-a2d3-f931c49f50ba"], txt: "La casa está en lo alto del monte: alrededor solo hay montañas y olivos." },
     ],
   };

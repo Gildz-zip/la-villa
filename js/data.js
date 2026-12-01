@@ -20,15 +20,15 @@ window.VILLA = {
 
   // Cinta que pasa bajo la portada, en este orden
   cinta: [
-    "Piscina", "Pista de pádel", "Pista de fútbol", "Zona de barbacoa", "Billar", "Futbolín",
+    "Piscina con cascada", "Pista de pádel", "Pista de fútbol", "Zona de barbacoa", "Billar", "Futbolín",
     "Establos", "250.000 m²", "Masia del Rey", "Vistas montañas", "Porche cubierto",
     "6 habitaciones", "En mitad de la nada", "Terraza con vistas", "8 baños", "36 camas",
   ],
 
   // Galería, de mejor a peor. cat: ext | int | hab | dep
   fotos: [
-    { id: "8b4ecf12-c2ee-4fe1-85fd-aca67e856ef6", cat: "ext", t: "La piscina infinita frente a la masía" },
-    { id: "825b58d4-b2c1-42f7-98b3-56d6824e99ca", cat: "ext", t: "Piscina con rocas y vistas al valle" },
+    { id: "8b4ecf12-c2ee-4fe1-85fd-aca67e856ef6", cat: "ext", t: "La piscina con cascada frente a la masía" },
+    { id: "825b58d4-b2c1-42f7-98b3-56d6824e99ca", cat: "ext", t: "Piscina con cascada y vistas al valle" },
     { id: "ee509ccf-831b-4cbe-8168-60d571d706e8", cat: "ext", t: "Césped y tumbonas" },
     { id: "a362e40b-6c78-47e0-9487-24d499d6f222", cat: "ext", t: "La masía y la terraza principal" },
     { id: "a22f75dc-3f30-47af-97c2-de63d96c2b4e", cat: "ext", t: "Mesa bajo el olivo" },

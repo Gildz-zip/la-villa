@@ -133,7 +133,6 @@ body.intro-on { overflow: hidden; }
 .hero__coords { font-variant-numeric: tabular-nums; color: var(--piedra); }
 .hero__row--bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 3vw, 40px); }
 .hero__cell { border-top: 2px solid var(--piedra); padding-top: 12px; display: grid; gap: 4px; }
-.hero__k { font-size: 14px; font-weight: 500; color: var(--piedra); opacity: .75; }
 .hero__v { font: 600 clamp(15px, 1.9vw, 26px)/1.15 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 
 .title { position: relative; margin: 0; align-self: center; display: grid; place-items: center; padding: 2vh 0; }
@@ -154,11 +153,11 @@ body.intro-on { overflow: hidden; }
 /* ---------------- secciones ---------------- */
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(64px, 10vw, 140px) var(--pad) 0; }
 .section__head {
-  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px 40px; align-items: end;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: end;
   border-top: 3px solid var(--piedra); padding-top: 18px; margin-bottom: clamp(28px, 4vw, 48px);
 }
-.section__title { margin: 0; font: 900 clamp(38px, 7vw, 110px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.025em; word-spacing: .08em; }
-.section__lede { margin: 0; max-width: 46ch; color: var(--piedra-2); font-size: 17px; }
+.section__title { margin: 0; font: 900 clamp(30px, 7vw, 110px)/.9 var(--display); text-transform: uppercase; letter-spacing: -.025em; word-spacing: .08em; }
+.section__lede { margin: 0; max-width: 60ch; color: var(--piedra-2); font-size: 17px; }
 
 /* ---------------- galería ---------------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
@@ -203,6 +202,7 @@ body.intro-on { overflow: hidden; }
 .pl-mini { font-size: 9px; letter-spacing: .08em; }
 .pl-note { fill: var(--piedra-2); font-family: var(--text); font-size: 12px; letter-spacing: .12em; font-weight: 600; }
 .k-void .pl-shape { fill: url(#p-hatch); stroke-dasharray: 8 6; }
+.pl-item.k-open .pl-shape, .pl-item.k-open:hover .pl-shape, .pl-item.k-open.is-sel .pl-shape { stroke: transparent; }
 .k-porch .pl-shape, .k-hall .pl-shape { stroke-dasharray: 10 6; }
 .pl-item:hover .pl-shape, .pl-item:focus-visible .pl-shape { fill: rgba(255, 43, 43, .12); stroke: var(--rojo); }
 .pl-item.is-sel .pl-shape { fill: rgba(255, 43, 43, .22); stroke: var(--rojo); stroke-width: 3; }
@@ -258,6 +258,13 @@ body.intro-on { overflow: hidden; }
 .pi__photos + .pi__link { margin: 16px 0 0; }
 
 /* ---------------- habitaciones ---------------- */
+.amen { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-bottom: 36px; }
+.amen__lbl { margin: 0; font: 700 clamp(18px, 2vw, 24px)/1.1 var(--display); letter-spacing: -.02em; }
+.amen__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.amen__list li { display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border: 2px solid var(--piedra); font-weight: 700; }
+.amen__list svg { width: 34px; height: 34px; fill: none; stroke: var(--piedra); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.amen__list .amen__acc { stroke: var(--rojo); }
+.amen__list .amen__dot { fill: var(--rojo); stroke: none; }
 .capacity { margin-bottom: 36px; }
 .cap__cells { display: flex; gap: 3px; }
 .cap__c { flex: 1; height: 30px; border: 1.5px solid var(--piedra-2); }
