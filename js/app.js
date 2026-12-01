@@ -31,7 +31,7 @@
   tickWhen(); setInterval(tickWhen, 30000);
 
   /* ---------------- ticker ---------------- */
-  const thorn = '<img class="ticker__sep" src="assets/mark.svg" alt="">';
+  const thorn = '<img class="ticker__sep" src="assets/ornament.png" alt="">';
   const words = ["Piscina infinita", "Pádel", "Fútbol 7", "Barbacoa", "Billar", "Futbolín", "250.000 m²", "Sin vecinos", "Masia del Rey"];
   const run = words.map((w) => `<span>${w}</span>${thorn}`).join("");
   $("#ticker").innerHTML = `<div class="ticker__run">${run}</div><div class="ticker__run" aria-hidden="true">${run}</div>`;

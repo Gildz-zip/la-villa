@@ -89,7 +89,7 @@
       if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
       navigator.mediaSession.metadata = new MediaMetadata({
         title: t.titulo, artist: t.artista, album: "La Villa · Masia del Rey",
-        artwork: [{ src: new URL("assets/favicon.svg", location.href).href, sizes: "512x512", type: "image/svg+xml" }],
+        artwork: [{ src: new URL("assets/icon-512.png", location.href).href, sizes: "512x512", type: "image/png" }],
       });
     }
   }

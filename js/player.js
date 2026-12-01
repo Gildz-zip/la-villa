@@ -199,13 +199,13 @@
   /* ---- bucle visual: osciloscopio, pads a tempo y --beat ---- */
   const scope = $(".mdr__scope"), sctx = scope.getContext("2d");
   const mini = $(".mdr__miniscope"), mctx = mini.getContext("2d");
-  const cloro = getComputedStyle(document.documentElement).getPropertyValue("--cloro").trim() || "#22f0e3";
+  const acento = getComputedStyle(document.documentElement).getPropertyValue("--rojo").trim() || "#ff2b2b";
   let wave, freq, bins, lastStep = -1, ema = null;
 
   function drawWave(ctx, w, h, lw) {
     ctx.clearRect(0, 0, w, h);
     ctx.lineWidth = lw;
-    ctx.strokeStyle = cloro;
+    ctx.strokeStyle = acento;
     ctx.beginPath();
     if (wave && engine.playing) {
       const step = wave.length / w;
