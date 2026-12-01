@@ -17,7 +17,7 @@
       items: [
         { id: "cocina", name: "Cocina", r: [504, 14, 235, 117], glyph: "kitchen", photos: ["212823ce-1d27-41d9-91bd-ce09ed047cdb"], txt: "Cocina completa con fogones de gas, horno y campana." },
         { id: "escalera", name: "Escalera", r: ESCALERA, kind: "stair", txt: "Sube a la planta de arriba, donde está la otra zona de habitaciones." },
-        { id: "habbaja", name: "Zona de\nhabitaciones", pts: ZONA, lbl: [330, 318], zone: "baja", sub: "3 habitaciones con baño" },
+        { id: "habbaja", name: "Zona de\nhabitaciones", pts: ZONA, lbl: [375, 318], zone: "baja", sub: "3 habitaciones con baño" },
         { id: "salon1", name: "Salón 1", r: [511, 131, 143, 107], glyph: "sofa", photos: ["c6ba5e07-7a5b-4c74-ae6a-1a606591ed9b", "3c004db2-65e2-436c-81da-9d8926d11e0f"], txt: "Uno de los dos salones, con muros de piedra y vigas de madera." },
         { id: "salon2", name: "Salón 2", pts: [[511, 238], [654, 238], [654, 131], [739, 131], [739, 346], [511, 346]], lbl: [625, 296], photos: ["5d95cdf4-c2e1-4e22-8e31-d3cb7043d27c", "f3a39791-4363-4884-9938-f1c23bb8f1ae"], txt: "El otro salón, abierto a la zona del billar, con futbolín y un sofá XXL." },
         { id: "billar", name: "Billar", r: [654, 131, 85, 107], kind: "open", glyph: "pool", photos: ["f3068246-88a1-45e3-8895-b40905c30e8e"], txt: "Mesa de billar y mesa grande con sillas de mimbre." },
@@ -30,7 +30,7 @@
       def: "habalta",
       walls: [[[240, 131], [511, 131], [511, 399], [240, 399]]],
       items: [
-        { id: "habalta", name: "Zona de\nhabitaciones", pts: ZONA, lbl: [330, 318], zone: "alta", sub: "3 habitaciones con baño" },
+        { id: "habalta", name: "Zona de\nhabitaciones", pts: ZONA, lbl: [375, 318], zone: "alta", sub: "3 habitaciones con baño" },
         { id: "escalera2", name: "Escalera", r: ESCALERA, kind: "stair", txt: "Baja a la planta baja." },
         { id: "sinalta", name: "Sin planta alta", pts: [[504, 14], [739, 14], [739, 399], [511, 399], [511, 131], [504, 131]], lbl: [625, 270], kind: "void", txt: "Encima de la cocina, los salones y el billar no hay planta alta." },
       ],
@@ -47,9 +47,9 @@
       { id: "padel", name: "Pádel", r: [496, 140, 96, 122], kind: "court", photos: ["9a0de32d-6548-4845-86c5-e2e7034adea2", "4e5942e8-93ac-437e-a256-8f8277f867fe"], txt: "Pista de pádel con cristal y red." },
       { id: "casa", name: "Casa", pts: [[215, 318], [335, 318], [335, 265], [442, 265], [442, 440], [215, 440]], lbl: [328, 384], kind: "house", txt: "La masía. Mira las pestañas de planta baja y alta para ver por dentro.", go: "baja" },
       { id: "terrazaext", name: "Terraza", r: [230, 440, 212, 85], kind: "tiles", photos: ["a362e40b-6c78-47e0-9487-24d499d6f222", "062e0d9d-9444-4e17-a995-1274d025ae84"], txt: "Terraza grande delante de la casa, con mesas, sillones y vistas." },
-      { id: "chill", name: "Zona chill", d: "M468 310 C500 292 545 312 575 340 C610 362 660 372 652 398 C645 418 590 414 548 404 C512 398 470 392 462 362 C457 340 455 320 468 310 Z", lbl: [540, 382], kind: "grass", photos: ["ee509ccf-831b-4cbe-8168-60d571d706e8", "3afdc79a-9c50-4e06-b0ce-7cd5b9fcf947", "a22f75dc-3f30-47af-97c2-de63d96c2b4e"], txt: "Césped con tumbonas, puffs y sombra, al lado de la piscina." },
-      { id: "barbacoa", name: "Barbacoa", r: [557, 310, 80, 42], kind: "bbq", txt: "Zona de barbacoa, junto a la zona chill." },
-      { id: "piscina", name: "Piscina\ncon cascada", d: "M502 428 C540 420 590 436 600 468 C610 508 596 548 556 554 C524 558 522 524 508 504 C494 484 482 440 502 428 Z", lbl: [550, 495], kind: "water", photos: ["825b58d4-b2c1-42f7-98b3-56d6824e99ca", "8b4ecf12-c2ee-4fe1-85fd-aca67e856ef6", "6f2ae339-2119-455f-8428-781c8f1fc768"], txt: "Piscina con cascada entre rocas y una zona de playa para entrar andando." },
+      { id: "chill", name: "Zona chill", d: "M468 310 C500 292 545 312 575 340 C610 362 660 372 652 398 C645 418 590 414 548 404 C512 398 470 392 462 362 C457 340 455 320 468 310 Z", lbl: [540, 382], fs: 12, kind: "grass", photos: ["ee509ccf-831b-4cbe-8168-60d571d706e8", "3afdc79a-9c50-4e06-b0ce-7cd5b9fcf947", "a22f75dc-3f30-47af-97c2-de63d96c2b4e"], txt: "Césped con tumbonas, puffs y sombra, al lado de la piscina." },
+      { id: "barbacoa", name: "Barbacoa", r: [557, 310, 80, 42], fs: 9, kind: "bbq", txt: "Zona de barbacoa, junto a la zona chill." },
+      { id: "piscina", name: "Piscina\ncon cascada", d: "M502 428 C540 420 590 436 600 468 C610 508 596 548 556 554 C524 558 522 524 508 504 C494 484 482 440 502 428 Z", lbl: [550, 495], fs: 12, kind: "water", photos: ["825b58d4-b2c1-42f7-98b3-56d6824e99ca", "8b4ecf12-c2ee-4fe1-85fd-aca67e856ef6", "6f2ae339-2119-455f-8428-781c8f1fc768"], txt: "Piscina con cascada entre rocas y una zona de playa para entrar andando." },
       { id: "vistas", name: "Vistas", arrow: [[650, 520], [720, 575]], lbl: [628, 585], kind: "view", photos: ["6932db69-2c1c-47aa-a0c3-69e508f93574", "82cc8815-ba66-40a3-a2d3-f931c49f50ba"], txt: "La casa está en lo alto del monte: alrededor solo hay montañas y olivos." },
     ],
   };
@@ -66,6 +66,12 @@
       <pattern id="p-water" width="40" height="14" patternUnits="userSpaceOnUse">
         <rect width="40" height="14" class="water-bg"/><path d="M0 7 Q10 2 20 7 T40 7" class="water-line"/></pattern>
     </defs>`;
+
+  // En móvil se recorta el lienzo a la zona útil y se agrandan las etiquetas
+  const mq = matchMedia("(max-width: 640px)");
+  const VB = () => (mq.matches ? { baja: [215, 0, 545, 600], alta: [215, 0, 545, 600], ext: [238, 0, 572, 600] } : null);
+  const viewBox = (k) => (VB() ? VB()[k].join(" ") : "0 0 980 600");
+  const LS = () => (mq.matches ? 1.4 : 1);
 
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const poly = (pts) => pts.map((p) => p.join(",")).join(" ");
@@ -129,8 +135,8 @@
     if (it.kind === "court") cy = it.r[1] + 22;
     if (it.glyph === "pool" || it.glyph === "sofa") cy = it.r[1] + 30;
     const w = it.r ? it.r[2] : 999;
-    s += label(cx, cy + 5, it.name, it.zone ? 17 : w < 90 ? 10 : w < 100 ? 12 : 14);
-    if (it.sub) s += `<text x="${cx}" y="${cy + 40}" class="pl-sub" text-anchor="middle">${esc(it.sub)}</text>`;
+    s += label(cx, cy + 5, it.name, (it.fs || (it.zone ? 17 : w < 90 ? 10 : w < 100 ? 12 : 14)) * LS());
+    if (it.sub) s += `<text x="${cx}" y="${cy + 40 * LS()}" class="pl-sub" text-anchor="middle">${esc(it.sub)}</text>`;
     return s + `</g>`;
   }
 
@@ -140,22 +146,22 @@
 
   function floorSVG(key) {
     const F = FLOORS[key];
-    let s = `<svg viewBox="0 0 980 600" class="pl-svg" role="img" aria-label="Plano aproximado, ${F.label}">${defs}`;
+    let s = `<svg viewBox="${viewBox(key)}" class="pl-svg" role="img" aria-label="Plano aproximado, ${F.label}">${defs}`;
     s += `<g class="pl-items">${F.items.map(itemSVG).join("")}</g>`;
     F.walls.forEach((w) => (s += `<polygon points="${poly(w)}" class="pl-wall"/>`));
-    s += compass(920, 70);
+    s += mq.matches ? compass(244, 548) : compass(920, 70);
     s += `<text x="40" y="40" class="pl-note">${F.label.toUpperCase()}  /  APROXIMADO</text>`;
     return s + `</svg>`;
   }
 
   function extSVG() {
-    let s = `<svg viewBox="0 0 980 600" class="pl-svg" role="img" aria-label="Plano aproximado del exterior">${defs}`;
+    let s = `<svg viewBox="${viewBox("ext")}" class="pl-svg" role="img" aria-label="Plano aproximado del exterior">${defs}`;
     s += `<g transform="translate(100 6) scale(.97)">`;
     s += `<path d="M0 405 C60 398 140 380 215 384" class="pl-road"/><path d="M482 0 C480 80 486 200 470 262 C464 284 452 292 442 292" class="pl-road pl-road--thin"/>`;
     s += `<g class="pl-items">${EXT.items.map(itemSVG).join("")}</g>`;
-    s += `<g class="pl-scale" transform="translate(40 585)"><line x1="0" y1="0" x2="110" y2="0"/><line x1="0" y1="-5" x2="0" y2="5"/><line x1="110" y1="-5" x2="110" y2="5"/><text x="55" y="-9" text-anchor="middle">≈ 20 m</text></g>`;
+    s += `<g class="pl-scale" transform="translate(${mq.matches ? 170 : 40} 585)"><line x1="0" y1="0" x2="110" y2="0"/><line x1="0" y1="-5" x2="0" y2="5"/><line x1="110" y1="-5" x2="110" y2="5"/><text x="55" y="-9" text-anchor="middle">≈ 20 m</text></g>`;
     s += `</g>`;
-    s += compass(930, 70);
+    s += mq.matches ? compass(780, 60) : compass(930, 70);
     s += `<text x="40" y="34" class="pl-note">EXTERIOR  /  APROXIMADO</text>`;
     return s + `</svg>`;
   }
@@ -164,7 +170,7 @@
   const canvas = document.getElementById("plan-canvas");
   const info = document.getElementById("plan-info");
   const tabs = [...document.querySelectorAll(".tab")];
-  let floor = "baja";
+  let floor = "baja", current = null;
 
   const itemsOf = (f) => (f === "ext" ? EXT.items : FLOORS[f].items);
   function find(id) {
@@ -181,6 +187,7 @@
   function select(id) {
     const it = itemsOf(floor).find((i) => i.id === id);
     if (!it) return;
+    current = id;
     canvas.querySelectorAll(".pl-item").forEach((g) => g.classList.toggle("is-sel", g.dataset.id === id));
     const where = floor === "ext" ? "Exterior" : FLOORS[floor].label;
     let html = `<p class="pi__where">${where}</p><h3 class="pi__name">${esc(it.name.replace("\n", " "))}</h3>`;
@@ -231,4 +238,5 @@
   };
 
   show("baja");
+  mq.addEventListener ? mq.addEventListener("change", () => show(floor, current)) : mq.addListener(() => show(floor, current));
 })();
