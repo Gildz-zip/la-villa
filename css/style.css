@@ -474,6 +474,7 @@ body.intro-on { overflow: hidden; }
   .cap__c { height: 24px; }
   .cap__c.gap { margin-right: 4px; }
   .cap__cells { gap: 2px; }
+  .cap__marks { display: none; }
   .lightbox { grid-template-columns: 1fr; }
   .lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); height: auto; padding: 20px 10px; font-size: 44px; }
   .lightbox__nav--prev { left: 0; } .lightbox__nav--next { right: 0; }
