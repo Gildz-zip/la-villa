@@ -16,28 +16,13 @@ window.VILLA = {
   // Fechas: pon "YYYY-MM-DD" cuando estén cerradas y aparece la cuenta atrás.
   fechas: { inicio: null, fin: null },
 
-  grupo: { min: 30, max: 38 },
+  grupo: { min: 30, texto: "30+" },
 
-  datos: [
-    { n: "250.000", u: "m²", t: "de finca privada y vallada, sin vecinos" },
-    { n: "6", u: "hab.", t: "con 2 camas de 150 y sofá cama cada una" },
-    { n: "8", u: "baños", t: "uno dentro de cada habitación" },
-    { n: "36", u: "camas", t: "contando los sofás cama" },
-  ],
-
-  // El "cartel": lo que trae la casa, en orden de importancia.
-  cartel: [
-    { t: "Piscina infinita", nivel: 1 },
-    { t: "Pádel", nivel: 1 },
-    { t: "Fútbol 7 de césped", nivel: 1 },
-    { t: "Barbacoa junto a la piscina", nivel: 2 },
-    { t: "Billar", nivel: 2 },
-    { t: "Futbolín", nivel: 2 },
-    { t: "Terrazas con vistas", nivel: 3 },
-    { t: "Porche cubierto", nivel: 3 },
-    { t: "Cocina completa", nivel: 3 },
-    { t: "Wifi", nivel: 3 },
-    { t: "Parking dentro de la finca", nivel: 3 },
+  // Cinta que pasa bajo la portada, en este orden
+  cinta: [
+    "Piscina", "Pista de pádel", "Pista de fútbol", "Zona de barbacoa", "Billar", "Futbolín",
+    "Establos", "250.000 m²", "Masia del Rey", "Vistas montañas", "Porche cubierto",
+    "6 habitaciones", "En mitad de la nada", "Terraza con vistas", "8 baños", "36 camas",
   ],
 
   // Galería, de mejor a peor. cat: ext | int | hab | dep
@@ -89,7 +74,7 @@ window.VILLA = {
   estado: [
     { t: "Casa elegida", d: "Masia del Rey, villa entera", estado: "ok" },
     { t: "Fechas", d: "Por cerrar entre todos", estado: "pendiente" },
-    { t: "Lista de gente", d: "Entre 30 y 38 personas", estado: "en-curso" },
+    { t: "Lista de gente", d: "30+ personas", estado: "en-curso" },
     { t: "Reparto de habitaciones", d: "6 personas por habitación", estado: "pendiente" },
     { t: "Pagos", d: "Precio por persona por calcular", estado: "pendiente" },
     { t: "Coches y transporte", d: "Quién lleva a quién", estado: "pendiente" },

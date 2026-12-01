@@ -16,23 +16,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://a0.muscache.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Unbounded:wght@400;600;800;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
-  <!-- PUERTA: hace falta un clic para que el navegador deje sonar la música -->
-  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <div class="gate__inner">
-      <img class="gate__logo" id="gate-title" src="assets/logo.webp" alt="La Villa, Masia del Rey" width="1695" height="774">
-      <button class="gate__enter" id="enter">Entrar</button>
-      <p class="gate__note">Sube el volumen: la web va con música.</p>
+  <!-- INTRO: animación automática de arranque -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__glow"></div>
+    <div class="intro__logo">
+      <img class="intro__img" src="assets/logo.webp" alt="" width="1695" height="774">
+      <span class="intro__ghost"></span>
+      <span class="intro__slice intro__slice--a"></span>
+      <span class="intro__slice intro__slice--b"></span>
     </div>
+    <span class="intro__scan"></span>
   </div>
 
   <header class="topbar" id="topbar">
     <a class="topbar__logo" href="#top" aria-label="La Villa, inicio"><img src="assets/logo.webp" alt="" width="1695" height="774"></a>
     <nav class="topbar__nav" aria-label="Secciones">
-      <a href="#cartel">Cartel</a>
       <a href="#fotos">Fotos</a>
       <a href="#plano">Planos</a>
       <a href="#habitaciones">Habitaciones</a>
@@ -65,7 +67,7 @@
         </div>
         <div class="hero__cell">
           <span class="hero__k">Quiénes</span>
-          <span class="hero__v">De 30 a 38 personas</span>
+          <span class="hero__v">30+ personas</span>
         </div>
         <div class="hero__cell">
           <span class="hero__k">Dónde</span>
@@ -77,16 +79,6 @@
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track" id="ticker"></div>
     </div>
-
-    <!-- ============ CARTEL ============ -->
-    <section class="section cartel" id="cartel">
-      <div class="section__head">
-        <h2 class="section__title">El cartel</h2>
-        <p class="section__lede">Lo que trae la casa, ordenado como un line-up.</p>
-      </div>
-      <div class="lineup" id="lineup"></div>
-      <dl class="facts" id="facts"></dl>
-    </section>
 
     <!-- ============ FOTOS ============ -->
     <section class="section" id="fotos">
@@ -177,10 +169,10 @@
     <button class="lightbox__nav lightbox__nav--next" data-lb="next" aria-label="Foto siguiente">›</button>
   </div>
 
-  <script src="js/data.js?v=6"></script>
-  <script src="js/engine.js?v=6"></script>
-  <script src="js/player.js?v=6"></script>
-  <script src="js/plan.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/data.js?v=7"></script>
+  <script src="js/engine.js?v=7"></script>
+  <script src="js/player.js?v=7"></script>
+  <script src="js/plan.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

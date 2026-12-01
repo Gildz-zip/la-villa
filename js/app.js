@@ -5,17 +5,19 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-  /* ---------------- puerta: siempre se entra con música ---------------- */
-  const gate = $("#gate");
-  document.body.classList.add("gated");
-  const enter = $("#enter");
-  enter.addEventListener("click", () => {
-    window.Player.start();
-    gate.classList.add("is-out");
-    document.body.classList.remove("gated");
-    setTimeout(() => gate.remove(), 700);
-  });
-  enter.focus();
+  /* ---------------- intro automática + música ---------------- */
+  const intro = $("#intro");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.body.classList.add("intro-on");
+  window.Player.autostart(); // intenta sonar ya; si el navegador lo bloquea, arranca con el primer toque
+  const endIntro = () => {
+    if (!intro.isConnected) return;
+    document.body.classList.remove("intro-on");
+    intro.remove();
+  };
+  intro.addEventListener("animationend", (e) => { if (e.target === intro) endIntro(); });
+  intro.addEventListener("click", () => { intro.classList.add("is-skip"); setTimeout(endIntro, 350); });
+  setTimeout(endIntro, reducedMotion ? 1400 : 3600);
 
   /* ---------------- cuenta atrás ---------------- */
   const when = $("#hero-when");
@@ -30,17 +32,13 @@
   }
   tickWhen(); setInterval(tickWhen, 30000);
 
-  /* ---------------- ticker ---------------- */
-  const thorn = '<img class="ticker__sep" src="assets/ornament.png" alt="">';
-  const words = ["Piscina infinita", "Pádel", "Fútbol 7", "Barbacoa", "Billar", "Futbolín", "250.000 m²", "Sin vecinos", "Masia del Rey"];
-  const run = words.map((w) => `<span>${w}</span>${thorn}`).join("");
-  $("#ticker").innerHTML = `<div class="ticker__run">${run}</div><div class="ticker__run" aria-hidden="true">${run}</div>`;
-
-  /* ---------------- cartel ---------------- */
-  const lv = [1, 2, 3].map((n) => V.cartel.filter((c) => c.nivel === n));
-  $("#lineup").innerHTML = lv.map((row, i) =>
-    `<p class="lineup__row lineup__row--${i + 1}">${row.map((c) => `<span>${esc(c.t)}</span>`).join('<i aria-hidden="true">/</i>')}</p>`).join("");
-  $("#facts").innerHTML = V.datos.map((d) => `<div class="fact"><dt><b>${d.n}</b> ${d.u}</dt><dd>${esc(d.t)}</dd></div>`).join("");
+  /* ---------------- cinta ---------------- */
+  const sep = '<img class="ticker__sep" src="assets/ornament.png" alt="">';
+  const run = V.cinta.map((w) => `<span>${esc(w)}</span>${sep}`).join("");
+  const track = $("#ticker");
+  track.innerHTML = `<div class="ticker__run">${run}</div><div class="ticker__run" aria-hidden="true">${run}</div>`;
+  const setSpeed = () => (track.style.animationDuration = Math.max(30, track.scrollWidth / 2 / 70) + "s");
+  setSpeed(); addEventListener("load", setSpeed);
 
   /* ---------------- galería ---------------- */
   const CATS = [["all", "Todas"], ["ext", "Fuera"], ["int", "Dentro"], ["hab", "Habitaciones"], ["dep", "Deporte"]];
@@ -123,8 +121,8 @@
   const camas = H.length * 6;
   const assigned = H.reduce((n, h) => n + h.people.length, 0) + V.extras.people.length;
   $("#cap-text").textContent =
-    `${camas} camas en ${H.length} habitaciones para un grupo de ${V.grupo.min} a ${V.grupo.max}. ` +
-    (V.grupo.max > camas ? `Si al final sois ${V.grupo.max}, ${V.grupo.max - camas} duermen en el ${V.extras.donde}.` : "");
+    `${camas} camas en ${H.length} habitaciones para un grupo de ${V.grupo.texto} personas. ` +
+    `Si hace falta, ${V.extras.plazas} más en el ${V.extras.donde}.`;
 
   // medidor: 36 camas + extras, con marcas en min y max
   const cells = [];
@@ -135,7 +133,7 @@
     <div class="cap__marks">
       <span style="--at:${V.grupo.min / cells.length}">${V.grupo.min}</span>
       <span style="--at:${camas / cells.length}">${camas} camas</span>
-      <span style="--at:${V.grupo.max / cells.length}">${V.grupo.max}</span>
+      <span style="--at:1">+${V.extras.plazas}</span>
     </div>
     <p class="cap__count">${assigned ? `${assigned} personas con sitio asignado` : "Todavía no hay nadie asignado"}</p>`;
 

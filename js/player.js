@@ -4,6 +4,7 @@
   const root = document.getElementById("mdr");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  let userPaused = false; // si alguien pausa a mano, no volvemos a arrancar solos
   const list = window.VILLA.playlist.map((p, i) => ({
     ...p,
     letter: "ABCDEFGHIJKL"[i],
@@ -107,7 +108,7 @@
     const b = e.target.closest("button");
     if (!b) return;
     const act = b.dataset.act;
-    if (act === "toggle") engine.toggle();
+    if (act === "toggle") { userPaused = engine.playing; engine.toggle(); }
     else if (act === "next") select(idx + 1, true);
     else if (act === "prev") (engine.time > 4 ? engine.seek(0) : select(idx - 1, true));
     else if (act === "expand") setView("open");
@@ -136,7 +137,7 @@
     const ms = navigator.mediaSession;
     try {
       ms.setActionHandler("play", () => engine.play());
-      ms.setActionHandler("pause", () => engine.stop());
+      ms.setActionHandler("pause", () => { userPaused = true; engine.stop(); });
       ms.setActionHandler("nexttrack", () => select(idx + 1, true));
       ms.setActionHandler("previoustrack", () => select(idx - 1, true));
     } catch (e) {}
@@ -145,7 +146,7 @@
   // Barra espaciadora = play/pausa (si no estás escribiendo)
   document.addEventListener("keydown", (e) => {
     if (e.code === "Space" && !e.target.closest("input, textarea, button, [role=slider], #gate")) {
-      e.preventDefault(); engine.toggle();
+      e.preventDefault(); userPaused = engine.playing; engine.toggle();
     }
   });
 
@@ -268,5 +269,27 @@
   select(0, false);
   requestAnimationFrame(loop);
 
-  window.Player = { start: () => engine.play(), open: () => setView("open"), setView };
+  /* ---- arranque automático ----
+     Los navegadores solo dejan sonar audio después de un gesto (toque, clic o tecla).
+     Si el navegador lo permite, suena al abrir; si no, suena con el primer toque en la página. */
+  function autostart() {
+    engine.init();
+    const live = () => !engine.el.paused && (!engine.ctx || engine.ctx.state === "running");
+    if (!engine.ctx || engine.ctx.state === "running") engine.play();
+    const evs = ["pointerup", "click", "touchend", "keydown"];
+    const done = () => { root.classList.remove("is-waiting"); evs.forEach((ev) => removeEventListener(ev, kick, true)); };
+    function kick(e) {
+      if (live() || userPaused) return done();
+      if (e.target.closest && e.target.closest('#mdr [data-act="toggle"]')) return; // ese botón ya lo gestiona
+      engine.play();
+    }
+    root.classList.add("is-waiting");
+    evs.forEach((ev) => addEventListener(ev, kick, true));
+    engine.on("state", (on) => { if (on && live()) done(); });
+    engine.el.addEventListener("playing", () => { if (live()) done(); });
+    engine.ctx && engine.ctx.addEventListener && engine.ctx.addEventListener("statechange", () => { if (live()) done(); });
+    setTimeout(() => { if (live()) done(); }, 1500);
+  }
+
+  window.Player = { start: () => engine.play(), autostart, open: () => setView("open"), setView };
 })();
