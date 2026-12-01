@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://a0.muscache.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Unbounded:wght@400;600;800;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 
@@ -35,6 +35,7 @@
   <header class="topbar" id="topbar">
     <a class="topbar__logo" href="#top" aria-label="La Villa, inicio"><img src="assets/logo.webp" alt="" width="1695" height="774"></a>
     <nav class="topbar__nav" aria-label="Secciones">
+      <a href="#recinto">Recinto</a>
       <a href="#fotos">Fotos</a>
       <a href="#plano">Planos</a>
       <a href="#habitaciones">Habitaciones</a>
@@ -76,6 +77,16 @@
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track" id="ticker"></div>
     </div>
+
+    <!-- ============ RECINTO (ilustración) ============ -->
+    <section class="section" id="recinto">
+      <div class="section__head">
+        <h2 class="section__title">El recinto</h2>
+        <p class="section__lede">La Masia del Rey dibujada. Toca cada zona para ver su foto.</p>
+      </div>
+      <div class="recinto" id="recinto-canvas"></div>
+      <ul class="recinto__legend" id="recinto-legend" aria-label="Zonas del recinto"></ul>
+    </section>
 
     <!-- ============ FOTOS ============ -->
     <section class="section" id="fotos">
@@ -173,10 +184,11 @@
     <button class="lightbox__nav lightbox__nav--next" data-lb="next" aria-label="Foto siguiente">›</button>
   </div>
 
-  <script src="js/data.js?v=11"></script>
-  <script src="js/engine.js?v=11"></script>
-  <script src="js/player.js?v=11"></script>
-  <script src="js/plan.js?v=11"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/data.js?v=13"></script>
+  <script src="js/engine.js?v=13"></script>
+  <script src="js/player.js?v=13"></script>
+  <script src="js/plan.js?v=13"></script>
+  <script src="js/illus.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>
