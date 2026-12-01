@@ -184,7 +184,7 @@
   const W = V.whitelist;
   const quienes = [...W.confirmados].sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" }));
   const total = W.plazas + W.extra;
-  $("#wl-count").innerHTML = `<b>${quienes.length}</b><span>/${W.plazas}</span><em>confirmados</em>`;
+  $("#wl-count").innerHTML = `<b>${quienes.length}</b><span>/${W.plazas}</span>`;
   $("#wl").innerHTML = Array.from({ length: total }, (_, i) => {
     const name = quienes[i], extra = i >= W.plazas;
     const cls = name ? "wl__slot is-in" : extra ? "wl__slot is-extra" : "wl__slot";
