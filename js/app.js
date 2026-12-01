@@ -38,11 +38,10 @@
   tickWhen(); setInterval(tickWhen, 30000);
 
   /* ---------------- ticker ---------------- */
-  const thorn = '<span class="ticker__sep" data-tribal="thorn"></span>';
+  const thorn = '<img class="ticker__sep" src="assets/mark.svg" alt="">';
   const words = ["Piscina infinita", "Pádel", "Fútbol 7", "Barbacoa", "Billar", "Futbolín", "250.000 m²", "Sin vecinos", "Masia del Rey"];
   const run = words.map((w) => `<span>${w}</span>${thorn}`).join("");
   $("#ticker").innerHTML = `<div class="ticker__run">${run}</div><div class="ticker__run" aria-hidden="true">${run}</div>`;
-  document.querySelectorAll("#ticker [data-tribal]").forEach((el) => el.appendChild(window.Tribal.build("thorn")));
 
   /* ---------------- cartel ---------------- */
   const lv = [1, 2, 3].map((n) => V.cartel.filter((c) => c.nivel === n));
@@ -198,22 +197,6 @@
       <span class="st__t">${esc(s.t)}</span>
       <span class="st__d">${esc(s.d)}</span>
     </li>`).join("");
-
-  /* ---------------- titular a todo el ancho ---------------- */
-  function fitTitle() {
-    const box = $(".title"), W = box.clientWidth;
-    const main = $(".title__main"), sub = $(".title__sub"), wrap = $(".title__subwrap");
-    main.style.fontSize = "100px"; sub.style.fontSize = "100px";
-    const mw = main.getBoundingClientRect().width;
-    main.style.fontSize = Math.min(320, (100 * W * 0.96) / mw) + "px";
-    const wings = [...wrap.querySelectorAll(".title__wing")].filter((w) => w.offsetParent);
-    const used = wings.reduce((n, w) => n + w.getBoundingClientRect().width, 0) + wings.length * 16;
-    const sw = sub.getBoundingClientRect().width;
-    sub.style.fontSize = Math.min(190, (100 * (W * 0.94 - used)) / sw) + "px";
-  }
-  fitTitle();
-  document.fonts && document.fonts.ready.then(fitTitle);
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fitTitle, 120); });
 
   /* ---------------- barra superior ---------------- */
   const bar = $("#topbar");

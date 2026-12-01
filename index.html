@@ -14,15 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://a0.muscache.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Unbounded:wght@400;600;800;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
   <!-- PUERTA: hace falta un clic para que el navegador deje sonar la música -->
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate__inner">
-      <span class="gate__emblem" data-tribal="emblem"></span>
-      <p class="gate__title" id="gate-title"><span>La Villa</span><em>Masia del Rey</em></p>
+      <img class="gate__logo" id="gate-title" src="assets/logo.svg" alt="La Villa, Masia del Rey" width="1800" height="960">
       <div class="gate__actions">
         <button class="btn btn--solid" id="enter-sound">Entrar con música</button>
         <button class="btn btn--ghost" id="enter-quiet">Entrar sin música</button>
@@ -31,7 +30,7 @@
   </div>
 
   <header class="topbar" id="topbar">
-    <a class="topbar__logo" href="#top" aria-label="La Villa, inicio">LV</a>
+    <a class="topbar__logo" href="#top" aria-label="La Villa, inicio"><img src="assets/mark.svg" alt="" width="880" height="700"></a>
     <nav class="topbar__nav" aria-label="Secciones">
       <a href="#cartel">Cartel</a>
       <a href="#fotos">Fotos</a>
@@ -56,13 +55,7 @@
       </div>
 
       <h1 class="title">
-        <span class="title__emblem" data-tribal="emblem" aria-hidden="true"></span>
-        <span class="title__main" data-text="La Villa">La Villa</span>
-        <span class="title__subwrap">
-          <span class="title__wing title__wing--l" data-tribal="wing" aria-hidden="true"></span>
-          <span class="title__sub">Masia del Rey</span>
-          <span class="title__wing title__wing--r" data-tribal="wing" aria-hidden="true"></span>
-        </span>
+        <img class="title__logo" src="assets/logo.svg" alt="La Villa, Masia del Rey" width="1800" height="960" fetchpriority="high">
       </h1>
 
       <div class="hero__row hero__row--bottom">
@@ -166,7 +159,7 @@
   </main>
 
   <footer class="footer">
-    <span class="footer__thorn" data-tribal="thorn" aria-hidden="true"></span>
+    <img class="footer__mark" src="assets/mark.svg" alt="" width="880" height="700">
     <p>Web del grupo para el plan en la Masia del Rey. Fotos e información del anuncio de Airbnb; los planos son una estimación.</p>
   </footer>
 
@@ -184,11 +177,10 @@
     <button class="lightbox__nav lightbox__nav--next" data-lb="next" aria-label="Foto siguiente">›</button>
   </div>
 
-  <script src="js/data.js?v=3"></script>
-  <script src="js/tribal.js?v=3"></script>
-  <script src="js/engine.js?v=3"></script>
-  <script src="js/player.js?v=3"></script>
-  <script src="js/plan.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/engine.js?v=4"></script>
+  <script src="js/player.js?v=4"></script>
+  <script src="js/plan.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
