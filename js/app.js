@@ -5,24 +5,17 @@
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-  /* ---------------- puerta ---------------- */
+  /* ---------------- puerta: siempre se entra con música ---------------- */
   const gate = $("#gate");
-  let seen = false;
-  try { seen = sessionStorage.getItem("lv-gate") === "1"; } catch (e) {}
-  function closeGate(withSound) {
-    try { sessionStorage.setItem("lv-gate", "1"); } catch (e) {}
+  document.body.classList.add("gated");
+  const enter = $("#enter");
+  enter.addEventListener("click", () => {
+    window.Player.start();
     gate.classList.add("is-out");
     document.body.classList.remove("gated");
     setTimeout(() => gate.remove(), 700);
-    if (withSound) { window.Player.start(); }
-  }
-  if (seen) gate.remove();
-  else {
-    document.body.classList.add("gated");
-    $("#enter-sound").addEventListener("click", () => closeGate(true));
-    $("#enter-quiet").addEventListener("click", () => closeGate(false));
-    $("#enter-sound").focus();
-  }
+  });
+  enter.focus();
 
   /* ---------------- cuenta atrás ---------------- */
   const when = $("#hero-when");

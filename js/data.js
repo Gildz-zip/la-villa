@@ -95,15 +95,12 @@ window.VILLA = {
     { t: "Coches y transporte", d: "Quién lleva a quién", estado: "pendiente" },
   ],
 
-  // Música. type "synth" = pistas generadas en directo por la web.
-  // Para añadir canciones reales: { type: "file", titulo, artista, src: "music/archivo.mp3" }
+  // Música: solo estas canciones, en este orden. bpm/offset sirven para que los pads vayan a tempo.
   playlist: [
-    { type: "synth", id: "rumble" },
-    { type: "synth", id: "acid" },
-    { type: "synth", id: "tribu" },
-    { type: "synth", id: "dembow" },
-    { type: "synth", id: "drill" },
-    { type: "synth", id: "dub" },
+    { type: "file", titulo: "Heute Nacht", artista: "Kiki Solvej", src: "music/heute-nacht.mp3", bpm: 142.01, offset: 0.158 },
+    { type: "file", titulo: "Tekk Стиль 175", artista: "Russian Village Boys", src: "music/tekk-stil-175.mp3", bpm: 174.85, offset: 0.101 },
+    { type: "file", titulo: "Werewolf Disco Club", artista: "I Hate Models", src: "music/werewolf-disco-club.mp3", bpm: 145.99, offset: 0.119 },
+    { type: "file", titulo: "Europaträume", artista: "Brutalismus 3000", src: "music/europatraume.mp3", bpm: 167.22, offset: 0.015 },
   ],
 };
 
