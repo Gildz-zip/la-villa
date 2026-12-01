@@ -57,6 +57,13 @@ window.VILLA = {
     { id: "e899af90-7153-4447-bdc3-9c72e0b811ce", cat: "int", t: "Uno de los baños" },
   ],
 
+  // Whitelist: quién viene. Los nombres se ordenan solos por orden alfabético.
+  whitelist: {
+    plazas: 36, // una por cama
+    extra: 4,   // huecos de más (en discontinua)
+    confirmados: ["Carlos", "Carla", "Juan", "Mar", "Mike", "Arancha", "Cristina", "María", "Nuria", "Carolina"],
+  },
+
   // Habitaciones. people: nombres asignados (máx. 6 por habitación).
   // planta: "baja" | "alta" (3 abajo y 3 arriba, aproximado)
   habitaciones: [
@@ -74,7 +81,7 @@ window.VILLA = {
   estado: [
     { t: "Casa elegida", d: "Masia del Rey, villa entera", estado: "ok" },
     { t: "Fechas", d: "Por cerrar entre todos", estado: "pendiente" },
-    { t: "Lista de gente", d: "30+ personas", estado: "en-curso" },
+    { t: "Lista de gente", d: "auto", estado: "en-curso" },
     { t: "Reparto de habitaciones", d: "6 personas por habitación", estado: "pendiente" },
     { t: "Pagos", d: "Precio por persona por calcular", estado: "pendiente" },
     { t: "Coches y transporte", d: "Quién lleva a quién", estado: "pendiente" },

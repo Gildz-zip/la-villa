@@ -338,6 +338,20 @@ body.intro-on { overflow: hidden; }
 .pi__link { display: inline-block; margin: 0 0 16px; padding: 0; border: 0; background: none; font-weight: 700; color: var(--rojo); text-decoration: underline; text-underline-offset: 3px; }
 .pi__photos + .pi__link { margin: 16px 0 0; }
 
+/* ---------------- whitelist ---------------- */
+.wl__count { display: flex; align-items: baseline; gap: 4px; margin-bottom: 22px; font-family: var(--display); }
+.wl__count b { font-size: clamp(48px, 6vw, 80px); font-weight: 900; line-height: .9; color: var(--rojo); letter-spacing: -.03em; }
+.wl__count span { font-size: clamp(22px, 2.6vw, 34px); font-weight: 800; color: var(--piedra); }
+.wl__count em { font-style: normal; font: 600 13px var(--display); text-transform: uppercase; letter-spacing: .24em; color: var(--piedra-2); margin-left: 14px; }
+.wl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.wl__slot { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 12px; border: 1.5px solid rgba(214, 201, 181, .35); color: var(--piedra-2); min-width: 0; }
+.wl__n { font: 700 11px var(--display); letter-spacing: .08em; opacity: .7; font-variant-numeric: tabular-nums; }
+.wl__name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wl__slot.is-in { background: var(--piedra); border-color: var(--piedra); color: #000; }
+.wl__slot.is-in .wl__n { color: var(--rojo); opacity: 1; }
+.wl__slot.is-in .wl__name { font: 800 15px var(--display); letter-spacing: -.01em; }
+.wl__slot.is-extra { border-style: dashed; border-color: rgba(214, 201, 181, .5); }
+
 /* ---------------- habitaciones ---------------- */
 .amen { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-bottom: 36px; }
 .amen__lbl { margin: 0; font: 700 clamp(18px, 2vw, 24px)/1.1 var(--display); letter-spacing: -.02em; }
@@ -555,6 +569,10 @@ body.intro-on { overflow: hidden; }
   .st { grid-template-columns: 1fr; gap: 6px; }
   .map iframe { aspect-ratio: 4 / 5; }
   .pl-note { display: none; }
+  .wl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .wl__slot { min-height: 46px; padding: 8px 8px; gap: 6px; }
+  .wl__n { font-size: 10px; }
+  .wl__name, .wl__slot.is-in .wl__name { font-size: 13px; }
   .recinto { margin-inline: calc(var(--pad) * -1); }
   .il-labels { display: none; }
   .recinto__legend { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }

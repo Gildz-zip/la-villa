@@ -180,6 +180,18 @@
     out.innerHTML = hits.map((h) => `<a href="#room-${h.id}">${esc(h.nombre)}</a> (planta ${h.planta})`).join(", ") + (extra ? `${hits.length ? ", " : ""}${esc(V.extras.donde[0].toUpperCase() + V.extras.donde.slice(1))}` : "");
   });
 
+  /* ---------------- whitelist ---------------- */
+  const W = V.whitelist;
+  const quienes = [...W.confirmados].sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" }));
+  const total = W.plazas + W.extra;
+  $("#wl-count").innerHTML = `<b>${quienes.length}</b><span>/${W.plazas}</span><em>confirmados</em>`;
+  $("#wl").innerHTML = Array.from({ length: total }, (_, i) => {
+    const name = quienes[i], extra = i >= W.plazas;
+    const cls = name ? "wl__slot is-in" : extra ? "wl__slot is-extra" : "wl__slot";
+    return `<li class="${cls}"><span class="wl__n">${String(i + 1).padStart(2, "0")}</span><span class="wl__name">${name ? esc(name) : extra ? "Extra" : "Libre"}</span></li>`;
+  }).join("");
+  V.estado.forEach((s) => { if (s.d === "auto") s.d = `${quienes.length} confirmados de ${W.plazas}`; });
+
   /* ---------------- estado ---------------- */
   const EST = { ok: "Hecho", "en-curso": "En marcha", pendiente: "Pendiente" };
   $("#status").innerHTML = V.estado.map((s) => `
